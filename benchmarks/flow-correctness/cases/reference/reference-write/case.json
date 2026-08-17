@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "id": "reference-write",
+  "title": "Reference write updates the referent",
+  "category": "reference",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": ["assignment"], "confidences": ["local_alias"]},
+  "anchors": [
+    {"id": "value_read", "file": "case.cc", "target_name": "value", "role": "read", "confidence": "syntactic_intra_procedural", "statement_kind": "stmt:BinaryOperator"},
+    {"id": "referent_write", "file": "case.cc", "target_name": "local", "role": "write", "confidence": "local_alias"}
+  ],
+  "edges": [
+    {"id": "value-updates-referent", "expect": "required", "kind": "assignment", "confidence": "local_alias", "from": "value_read", "to": "referent_write"}
+  ]
+}

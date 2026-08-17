@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "id": "challenge-indirect-branch",
+  "title": "Complete branch join preserves both compatible function targets",
+  "category": "indirect_call",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "indirect-branch-summary", "function": "gt_indirect_branch", "source_file": "case.cc", "parameter_count": 2, "return_dependencies": ["param:0"], "write_effects": [], "unknown": false, "recursive": false}
+  ],
+  "calls": [
+    {"id": "indirect-branch-resolution", "enclosing_function": "gt_indirect_branch", "dispatch_kind": "function_pointer", "candidate_functions": ["gt_branch_identity_a", "gt_branch_identity_b"], "target_set_complete": true, "receiver_present": false, "result_present": true}
+  ]
+}

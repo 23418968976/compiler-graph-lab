@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "heap-allocation-separation",
+  "title": "Distinct heap allocation sites remain separate",
+  "category": "heap",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "first_object", "file": "case.cc", "target_name": "first", "role": "write"},
+    {"id": "second_object", "file": "case.cc", "target_name": "second", "role": "write"},
+    {"id": "first_store_pointer", "file": "case.cc", "target_name": "first", "role": "read", "access_path": "first", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "second_store_pointer", "file": "case.cc", "target_name": "second", "role": "read", "access_path": "second", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "first_return_pointer", "file": "case.cc", "target_name": "first", "role": "read", "access_path": "first", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "first_write", "file": "case.cc", "target_name": "first", "role": "write", "access_path": "*first", "confidence": "local_alias"},
+    {"id": "second_write", "file": "case.cc", "target_name": "second", "role": "write", "access_path": "*second", "confidence": "local_alias"},
+    {"id": "first_read", "file": "case.cc", "target_name": "first", "role": "read", "access_path": "*first", "confidence": "compiler_ast", "statement_kind": "stmt:UnaryOperator"}
+  ],
+  "edges": [
+    {"id": "first-pointer-reaches-store", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "first_object", "to": "first_store_pointer"},
+    {"id": "second-pointer-reaches-store", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "second_object", "to": "second_store_pointer"},
+    {"id": "first-pointer-reaches-return", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "first_object", "to": "first_return_pointer"},
+    {"id": "first-allocation-reaches-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "first_write", "to": "first_read"},
+    {"id": "second-allocation-does-not-reach-first", "expect": "forbidden", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "second_write", "to": "first_read", "rationale": "The two new expressions define distinct heap abstract locations."}
+  ]
+}

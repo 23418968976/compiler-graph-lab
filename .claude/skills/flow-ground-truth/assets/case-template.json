@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "id": "category-case-name",
+  "title": "One semantic claim",
+  "category": "category",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {
+    "source_files": ["case.cc"],
+    "edge_kinds": ["def_use"],
+    "confidences": ["cfg_reaching_definition"]
+  },
+  "anchors": [
+    {"id": "value_def", "file": "case.cc", "target_name": "value", "role": "write"},
+    {"id": "value_read", "file": "case.cc", "target_name": "value", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"}
+  ],
+  "edges": [
+    {"id": "definition-reaches-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "value_def", "to": "value_read"}
+  ]
+}

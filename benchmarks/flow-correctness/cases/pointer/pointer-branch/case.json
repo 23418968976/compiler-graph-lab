@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "id": "pointer-branch",
+  "title": "Branch join preserves both pointer targets",
+  "category": "pointer",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": ["initializer"], "confidences": ["local_alias"]},
+  "anchors": [
+    {"id": "x_read", "marker": "pointee_read", "file": "case.cc", "target_name": "x", "role": "read", "confidence": "local_alias"},
+    {"id": "y_read", "marker": "pointee_read", "file": "case.cc", "target_name": "y", "role": "read", "confidence": "local_alias"},
+    {"id": "out_def", "file": "case.cc", "target_name": "out", "role": "write"}
+  ],
+  "edges": [
+    {"id": "x-may-initialize-out", "expect": "required", "kind": "initializer", "confidence": "local_alias", "from": "x_read", "to": "out_def"},
+    {"id": "y-may-initialize-out", "expect": "required", "kind": "initializer", "confidence": "local_alias", "from": "y_read", "to": "out_def"}
+  ],
+  "cfg": {"required_statement_kinds": ["IfStmt"], "minimum_block_count": 4}
+}

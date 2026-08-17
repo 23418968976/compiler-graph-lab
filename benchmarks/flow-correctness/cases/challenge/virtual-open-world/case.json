@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "challenge-virtual-open-world",
+  "title": "Open-world virtual dispatch preserves known dependencies and unknown boundary",
+  "category": "virtual_call",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "analysis_world": "open_world",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "virtual-open-world-summary", "function": "gt_virtual_open_world", "source_file": "case.cc", "parameter_count": 2, "return_dependencies": ["param:0", "param:1", "unknown"], "write_effects": [], "unknown": true, "recursive": false}
+  ],
+  "calls": [
+    {"id": "virtual-open-world-resolution", "enclosing_function": "gt_virtual_open_world", "dispatch_kind": "virtual", "candidate_functions": ["GtOpenBase::evaluate"], "target_set_complete": false, "receiver_present": true, "result_present": true, "fallback_reason": "indirect_or_unresolved_call"}
+  ]
+}

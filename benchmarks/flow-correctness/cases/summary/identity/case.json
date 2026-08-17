@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "id": "summary-identity",
+  "title": "Identity return depends on its parameter",
+  "category": "summary",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "identity-summary", "function": "gt_summary_identity", "source_file": "case.cc", "parameter_count": 1, "return_dependencies": ["param:0"], "write_effects": [], "unknown": false, "recursive": false}
+  ]
+}

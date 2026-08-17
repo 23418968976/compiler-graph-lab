@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "array-unknown-index",
+  "title": "Unknown array index is a weak may-update",
+  "category": "array",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "index0_write", "file": "case.cc", "target_name": "values", "role": "write", "access_path": "values[]", "confidence": "syntactic_intra_procedural", "statement_kind": "stmt:BinaryOperator"},
+    {"id": "index1_write", "file": "case.cc", "target_name": "values", "role": "write", "access_path": "values[]", "confidence": "syntactic_intra_procedural", "statement_kind": "stmt:BinaryOperator"},
+    {"id": "unknown_write", "file": "case.cc", "target_name": "values", "role": "write", "access_path": "values[]", "confidence": "syntactic_intra_procedural", "statement_kind": "stmt:BinaryOperator"},
+    {"id": "unknown_read", "marker": "unknown_write", "file": "case.cc", "target_name": "values", "role": "read", "access_path": "values[]", "confidence": "compiler_ast", "statement_kind": "stmt:ArraySubscriptExpr"},
+    {"id": "index0_read", "file": "case.cc", "target_name": "values", "role": "read", "access_path": "values[]", "confidence": "compiler_ast", "statement_kind": "stmt:ArraySubscriptExpr"}
+  ],
+  "edges": [
+    {"id": "old-index0-may-reach-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index0_write", "to": "index0_read"},
+    {"id": "unknown-write-may-reach-index0", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "unknown_write", "to": "index0_read"},
+    {"id": "index1-does-not-reach-index0", "expect": "forbidden", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index1_write", "to": "index0_read", "rationale": "The known index 1 location is disjoint from index 0."},
+    {"id": "unknown-write-reads-index0-state", "expect": "allowed", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index0_write", "to": "unknown_read", "rationale": "The unknown-index weak update conservatively joins prior element state at its parent array expression."},
+    {"id": "unknown-write-reads-index1-state", "expect": "allowed", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index1_write", "to": "unknown_read", "rationale": "The unknown-index weak update conservatively joins prior element state at its parent array expression."}
+  ]
+}

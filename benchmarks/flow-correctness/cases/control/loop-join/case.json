@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "id": "control-loop-join",
+  "title": "Loop definitions reach the back edge and exit join",
+  "category": "control",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "x_init", "file": "case.cc", "target_name": "x", "role": "write"},
+    {"id": "x_loop", "file": "case.cc", "target_name": "x", "role": "write"},
+    {"id": "x_loop_read", "marker": "x_loop", "file": "case.cc", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "x_loop_parent", "marker": "x_loop", "file": "case.cc", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "terminator:WhileStmt"},
+    {"id": "n_read_write", "marker": "n_update", "file": "case.cc", "target_name": "n", "role": "read_write", "confidence": "compiler_ast", "statement_kind": "stmt:UnaryOperator"},
+    {"id": "n_read", "marker": "n_update", "file": "case.cc", "target_name": "n", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "x_return", "file": "case.cc", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"}
+  ],
+  "edges": [
+    {"id": "initializer-reaches-loop-write", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_init", "to": "x_loop_read"},
+    {"id": "loop-write-reaches-next-iteration", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_loop", "to": "x_loop_read"},
+    {"id": "initializer-reaches-zero-iteration-exit", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_init", "to": "x_return"},
+    {"id": "loop-write-reaches-exit", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_loop", "to": "x_return"},
+    {"id": "post-decrement-feeds-operand-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "n_read_write", "to": "n_read"},
+    {"id": "post-decrement-carries-loop-definition", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "n_read_write", "to": "n_read_write"},
+    {"id": "parent-while-duplicates-initializer-read", "expect": "allowed", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_init", "to": "x_loop_parent", "rationale": "The parent WhileStmt repeats the body reference as a conservative AST projection."},
+    {"id": "parent-while-duplicates-loop-read", "expect": "allowed", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_loop", "to": "x_loop_parent", "rationale": "The parent WhileStmt repeats the body reference as a conservative AST projection."}
+  ],
+  "cfg": {"required_statement_kinds": ["WhileStmt"], "minimum_block_count": 4}
+}

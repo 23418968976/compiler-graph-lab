@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "id": "pointer-store",
+  "title": "Pointer store updates the pointee",
+  "category": "pointer",
+  "tier": "core",
+  "language": "c",
+  "standard": "c11",
+  "sources": ["case.c"],
+  "scope": {"source_files": ["case.c"], "edge_kinds": ["assignment"], "confidences": ["local_alias"]},
+  "anchors": [
+    {"id": "value_read", "file": "case.c", "target_name": "value", "role": "read", "confidence": "syntactic_intra_procedural", "statement_kind": "stmt:BinaryOperator"},
+    {"id": "pointee_write", "file": "case.c", "target_name": "target", "role": "write", "confidence": "local_alias"}
+  ],
+  "edges": [
+    {"id": "value-updates-pointee", "expect": "required", "kind": "assignment", "confidence": "local_alias", "from": "value_read", "to": "pointee_write"}
+  ]
+}

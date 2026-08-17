@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "id": "global-write-read",
+  "title": "Global write reaches a later read",
+  "category": "global",
+  "tier": "core",
+  "language": "c",
+  "standard": "c11",
+  "sources": ["case.c"],
+  "scope": {"source_files": ["case.c"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "global_write", "file": "case.c", "target_name": "gt_global_value", "role": "write"},
+    {"id": "global_read", "file": "case.c", "target_name": "gt_global_value", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "out_def", "file": "case.c", "target_name": "out", "role": "write"},
+    {"id": "out_read", "file": "case.c", "target_name": "out", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"}
+  ],
+  "edges": [
+    {"id": "global-write-reaches-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "global_write", "to": "global_read"},
+    {"id": "out-reaches-return", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "out_def", "to": "out_read"}
+  ]
+}

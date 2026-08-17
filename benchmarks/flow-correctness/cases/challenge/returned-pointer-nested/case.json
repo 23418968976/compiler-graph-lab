@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "id": "challenge-returned-pointer-nested",
+  "title": "Returned pointer alias survives a two-level wrapper",
+  "category": "cross_function_alias",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "pointer-identity-summary", "function": "gt_pointer_identity", "source_file": "case.cc", "parameter_count": 1, "return_dependencies": ["param:0"], "return_points_to": ["param_pointee:0"], "return_points_to_unknown": false, "write_effects": [], "unknown": false, "recursive": false},
+    {"id": "pointer-wrapper-summary", "function": "gt_pointer_wrapper", "source_file": "case.cc", "parameter_count": 1, "return_dependencies": ["param:0"], "return_points_to": ["param_pointee:0"], "return_points_to_unknown": false, "write_effects": [], "unknown": false, "recursive": false},
+    {"id": "pointer-nested-caller-summary", "function": "gt_pointer_nested_caller", "source_file": "case.cc", "parameter_count": 1, "return_dependencies": ["param:0"], "write_effects": [], "unknown": false, "recursive": false}
+  ],
+  "calls": [
+    {"id": "pointer-wrapper-call", "enclosing_function": "gt_pointer_wrapper", "dispatch_kind": "direct", "candidate_functions": ["gt_pointer_identity"], "target_set_complete": true, "receiver_present": false, "result_present": true},
+    {"id": "pointer-caller-call", "enclosing_function": "gt_pointer_nested_caller", "dispatch_kind": "direct", "candidate_functions": ["gt_pointer_wrapper"], "target_set_complete": true, "receiver_present": false, "result_present": true}
+  ]
+}

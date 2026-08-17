@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "local-shadow-scope",
+  "title": "Nested declarations do not contaminate outer flow",
+  "category": "local",
+  "tier": "core",
+  "language": "c",
+  "standard": "c11",
+  "sources": ["case.c"],
+  "scope": {"source_files": ["case.c"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "outer_def", "file": "case.c", "target_name": "outer", "role": "write"},
+    {"id": "inner_def", "file": "case.c", "target_name": "inner", "role": "write"},
+    {"id": "copy_def", "file": "case.c", "target_name": "copy", "role": "write"},
+    {"id": "inner_read", "file": "case.c", "target_name": "inner", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "copy_read", "file": "case.c", "target_name": "copy", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "out_def", "file": "case.c", "target_name": "out", "role": "write"},
+    {"id": "outer_read", "file": "case.c", "target_name": "outer", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "out_read", "file": "case.c", "target_name": "out", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"}
+  ],
+  "edges": [
+    {"id": "inner-reaches-copy", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "inner_def", "to": "inner_read"},
+    {"id": "copy-reaches-use", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "copy_def", "to": "copy_read"},
+    {"id": "outer-reaches-out", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "outer_def", "to": "outer_read"},
+    {"id": "out-reaches-return", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "out_def", "to": "out_read"},
+    {"id": "inner-does-not-reach-outer-use", "expect": "forbidden", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "inner_def", "to": "outer_read", "rationale": "The inner declaration is a distinct object and is out of scope."}
+  ]
+}

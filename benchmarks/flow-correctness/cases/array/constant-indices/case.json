@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "id": "array-constant-indices",
+  "title": "Constant array indices remain separate",
+  "category": "array",
+  "tier": "core",
+  "language": "c",
+  "standard": "c11",
+  "sources": ["case.c"],
+  "scope": {"source_files": ["case.c"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "index0_write", "file": "case.c", "target_name": "values", "role": "write", "access_path": "values[]", "confidence": "syntactic_intra_procedural", "statement_kind": "stmt:BinaryOperator"},
+    {"id": "index1_write", "file": "case.c", "target_name": "values", "role": "write", "access_path": "values[]", "confidence": "syntactic_intra_procedural", "statement_kind": "stmt:BinaryOperator"},
+    {"id": "index0_read", "file": "case.c", "target_name": "values", "role": "read", "access_path": "values[]", "confidence": "compiler_ast", "statement_kind": "stmt:ArraySubscriptExpr"},
+    {"id": "index1_read", "file": "case.c", "target_name": "values", "role": "read", "access_path": "values[]", "confidence": "compiler_ast", "statement_kind": "stmt:ArraySubscriptExpr"},
+    {"id": "first_def", "file": "case.c", "target_name": "first", "role": "write"},
+    {"id": "second_def", "file": "case.c", "target_name": "second", "role": "write"},
+    {"id": "first_read", "file": "case.c", "target_name": "first", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "second_read", "file": "case.c", "target_name": "second", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"}
+  ],
+  "edges": [
+    {"id": "index0-reaches-index0-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index0_write", "to": "index0_read"},
+    {"id": "index1-reaches-index1-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index1_write", "to": "index1_read"},
+    {"id": "first-reaches-return", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "first_def", "to": "first_read"},
+    {"id": "second-reaches-return", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "second_def", "to": "second_read"},
+    {"id": "index0-does-not-reach-index1", "expect": "forbidden", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index0_write", "to": "index1_read", "rationale": "Constant index 0 is distinct from index 1."},
+    {"id": "index1-does-not-reach-index0", "expect": "forbidden", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "index1_write", "to": "index0_read", "rationale": "Constant index 1 is distinct from index 0."}
+  ]
+}

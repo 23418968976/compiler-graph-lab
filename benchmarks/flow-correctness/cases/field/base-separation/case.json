@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "field-base-separation",
+  "title": "Same field on different base objects remains separate",
+  "category": "field",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "first_object", "file": "case.cc", "target_name": "first", "role": "write"},
+    {"id": "second_object", "file": "case.cc", "target_name": "second", "role": "write"},
+    {"id": "first_assignment_base", "marker": "first_write", "file": "case.cc", "target_name": "first", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "second_assignment_base", "marker": "second_write", "file": "case.cc", "target_name": "second", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "first_return_base", "marker": "first_read", "file": "case.cc", "target_name": "first", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "first_write", "file": "case.cc", "target_name": "Pair::left", "role": "write", "access_path": "first.left"},
+    {"id": "second_write", "file": "case.cc", "target_name": "Pair::left", "role": "write", "access_path": "second.left"},
+    {"id": "first_read", "file": "case.cc", "target_name": "Pair::left", "role": "read", "access_path": "first.left", "confidence": "compiler_ast", "statement_kind": "stmt:MemberExpr"}
+  ],
+  "edges": [
+    {"id": "first-object-reaches-assignment", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "first_object", "to": "first_assignment_base"},
+    {"id": "second-object-reaches-assignment", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "second_object", "to": "second_assignment_base"},
+    {"id": "first-object-reaches-return", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "first_object", "to": "first_return_base"},
+    {"id": "first-field-reaches-read", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "first_write", "to": "first_read"},
+    {"id": "second-field-does-not-reach-first", "expect": "forbidden", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "second_write", "to": "first_read", "rationale": "The base objects have distinct abstract locations."}
+  ]
+}

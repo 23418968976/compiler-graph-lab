@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "challenge-returned-pointer",
+  "title": "Returned pointer preserves the caller pointee dependency",
+  "category": "cross_function_alias",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "returned-pointer-summary", "function": "gt_return_pointer", "source_file": "case.cc", "parameter_count": 1, "return_dependencies": ["param:0"], "return_points_to": ["param_pointee:0"], "return_points_to_unknown": false, "write_effects": [], "unknown": false, "recursive": false},
+    {"id": "returned-pointer-caller-summary", "function": "gt_return_pointer_caller", "source_file": "case.cc", "parameter_count": 1, "return_dependencies": ["param:0"], "write_effects": [], "unknown": false, "recursive": false}
+  ],
+  "calls": [
+    {"id": "returned-pointer-call-resolution", "enclosing_function": "gt_return_pointer_caller", "dispatch_kind": "direct", "candidate_functions": ["gt_return_pointer"], "target_set_complete": true, "receiver_present": false, "result_present": true}
+  ]
+}

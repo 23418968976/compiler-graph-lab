@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "id": "challenge-returned-pointer-branch",
+  "title": "Unsupported conditional pointer return stays explicitly unknown",
+  "category": "cross_function_alias",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "pointer-branch-summary", "function": "gt_pointer_branch", "source_file": "case.cc", "parameter_count": 3, "return_dependencies": ["param:0", "param:1", "param:2"], "return_points_to": [], "return_points_to_unknown": true, "write_effects": [], "unknown": false, "recursive": false}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "control-branch-join",
+  "title": "Both branch definitions reach the join",
+  "category": "control",
+  "tier": "core",
+  "language": "c",
+  "standard": "c11",
+  "sources": ["case.c"],
+  "scope": {"source_files": ["case.c"], "edge_kinds": ["def_use"], "confidences": ["cfg_reaching_definition"]},
+  "anchors": [
+    {"id": "x_init", "file": "case.c", "target_name": "x", "role": "write"},
+    {"id": "x_branch", "file": "case.c", "target_name": "x", "role": "write"},
+    {"id": "x_branch_read", "marker": "x_branch", "file": "case.c", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "x_branch_parent", "marker": "x_branch", "file": "case.c", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "terminator:IfStmt"},
+    {"id": "x_return", "file": "case.c", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"}
+  ],
+  "edges": [
+    {"id": "initializer-reaches-branch-write", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_init", "to": "x_branch_read"},
+    {"id": "initializer-reaches-join", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_init", "to": "x_return"},
+    {"id": "branch-write-reaches-join", "expect": "required", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_branch", "to": "x_return"},
+    {"id": "parent-if-duplicates-branch-read", "expect": "allowed", "kind": "def_use", "confidence": "cfg_reaching_definition", "from": "x_init", "to": "x_branch_parent", "rationale": "Clang exposes the branch body reference again on the parent IfStmt CFG element; adjusted scoring treats this redundant AST projection as allowed."}
+  ],
+  "cfg": {"required_statement_kinds": ["IfStmt"], "minimum_block_count": 4}
+}

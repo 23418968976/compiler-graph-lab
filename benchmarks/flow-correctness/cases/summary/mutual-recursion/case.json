@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "id": "summary-mutual-recursion",
+  "title": "Mutual recursion converges to the value parameter",
+  "category": "summary",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "left-summary", "function": "gt_recursive_left", "source_file": "case.cc", "parameter_count": 2, "return_dependencies": ["param:0"], "write_effects": [], "unknown": false, "recursive": true},
+    {"id": "right-summary", "function": "gt_recursive_right", "source_file": "case.cc", "parameter_count": 2, "return_dependencies": ["param:0"], "write_effects": [], "unknown": false, "recursive": true}
+  ],
+  "cfg": {"required_statement_kinds": ["IfStmt"], "minimum_block_count": 8}
+}

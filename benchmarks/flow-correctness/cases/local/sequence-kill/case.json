@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "local-sequence-kill",
+  "title": "Later assignment kills the initializer",
+  "category": "local",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {
+    "source_files": ["case.cc"],
+    "edge_kinds": ["def_use"],
+    "confidences": ["cfg_reaching_definition"]
+  },
+  "anchors": [
+    {"id": "x_first", "file": "case.cc", "target_name": "x", "role": "write"},
+    {"id": "x_second", "file": "case.cc", "target_name": "x", "role": "write"},
+    {"id": "x_second_read", "marker": "x_second", "file": "case.cc", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"},
+    {"id": "x_read", "file": "case.cc", "target_name": "x", "role": "read", "confidence": "compiler_ast", "statement_kind": "stmt:DeclRefExpr"}
+  ],
+  "edges": [
+    {
+      "id": "initializer-reaches-overwrite",
+      "expect": "required",
+      "kind": "def_use",
+      "confidence": "cfg_reaching_definition",
+      "from": "x_first",
+      "to": "x_second_read"
+    },
+    {
+      "id": "latest-definition-reaches-return",
+      "expect": "required",
+      "kind": "def_use",
+      "confidence": "cfg_reaching_definition",
+      "from": "x_second",
+      "to": "x_read"
+    },
+    {
+      "id": "killed-initializer-does-not-reach-return",
+      "expect": "forbidden",
+      "kind": "def_use",
+      "confidence": "cfg_reaching_definition",
+      "from": "x_first",
+      "to": "x_read",
+      "rationale": "The later assignment strongly updates x before the return read."
+    }
+  ]
+}

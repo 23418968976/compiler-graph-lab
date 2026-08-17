@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "id": "summary-write-effects",
+  "title": "Pointer and reference writes become summary effects",
+  "category": "summary",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {
+      "id": "write-effects-summary",
+      "function": "gt_summary_write_effects",
+      "source_file": "case.cc",
+      "parameter_count": 3,
+      "return_dependencies": [],
+      "write_effects": [
+        {"location": "param_pointee:0", "dependencies": ["param:1"]},
+        {"location": "param_pointee:2", "dependencies": ["param:1"]}
+      ],
+      "unknown": false,
+      "recursive": false
+    }
+  ]
+}

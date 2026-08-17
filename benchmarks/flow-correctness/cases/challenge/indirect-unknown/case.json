@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "id": "challenge-indirect-unknown",
+  "title": "External function pointer remains conservatively unresolved",
+  "category": "indirect_call",
+  "tier": "core",
+  "language": "cxx",
+  "standard": "c++17",
+  "sources": ["case.cc"],
+  "scope": {"source_files": ["case.cc"], "edge_kinds": [], "confidences": []},
+  "anchors": [],
+  "edges": [],
+  "summaries": [
+    {"id": "indirect-unknown-summary", "function": "gt_indirect_unknown", "source_file": "case.cc", "parameter_count": 2, "return_dependencies": ["unknown"], "write_effects": [], "unknown": true, "recursive": false}
+  ],
+  "calls": [
+    {"id": "indirect-unknown-resolution", "enclosing_function": "gt_indirect_unknown", "dispatch_kind": "function_pointer", "candidate_functions": [], "target_set_complete": false, "receiver_present": false, "result_present": true, "fallback_reason": "indirect_or_unresolved_call"}
+  ]
+}
